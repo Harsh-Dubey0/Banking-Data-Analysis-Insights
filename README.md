@@ -161,16 +161,10 @@ The project folder includes:
 -   `Banking Report.docx` --- written report.
 -   `Banking.xlsx` --- supporting Excel workbook.
 
-Add selected screenshots of the final dashboard to a repository folder
-such as `Banking/dashboard-screenshots/` and embed them here after
-exporting them:
 
-``` markdown
-![Dashboard overview](Banking/dashboard-screenshots/overview.png)
-```
 
-Only describe specific dashboard pages, filters, measures, or
-interactions after checking the final `.pbix` file.
+
+
 
 ## How to Run the Python Analysis
 

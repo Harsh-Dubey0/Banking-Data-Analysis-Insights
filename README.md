@@ -1,217 +1,260 @@
-# Banking Customer Portfolio & Risk Analytics
 
-**Exploratory analysis and Power BI reporting of a banking customer
-portfolio**
+# Banking Data Analysis & Insights
+
+An end-to-end banking data analysis project using Python and Power BI. This project explores customer demographics, income distribution, deposits, savings, loans, account balances, and other banking attributes through exploratory data analysis and dashboard reporting.
 
 ## Project Overview
 
-This project examines banking customer and financial-product data to
-understand portfolio composition, income distribution, deposits, loans,
-account balances, and customer attributes. It combines Python-based
-exploratory data analysis (EDA) with a Power BI report and supporting
-Excel and presentation files.
+The objective of this project is to explore retail banking customer data and understand how different customer characteristics and financial products are distributed.
 
-The business objective is to turn customer-level banking data into clear
-portfolio insights that can support customer profiling and further
-analysis by banking, product, and risk teams.
+The analysis was carried out using Python to inspect the data, explore individual variables, examine relationships between selected financial metrics, and identify patterns. A Power BI dashboard was also developed to present key banking metrics and make the analysis easier to explore.
 
-## Business Problem
+## Business Objectives
 
-A bank may hold customer information across demographic, income,
-account, lending, and relationship attributes. Looking at raw records
-alone makes it difficult to understand how the customer portfolio is
-distributed, which banking products customers hold, and how deposits and
-lending exposure vary across customer groups.
+- Understand the demographic profile of banking customers.
+- Analyze customer distribution across different income groups.
+- Explore deposits, savings, and checking account balances.
+- Examine loan and credit card-related information.
+- Compare financial metrics across customer categories and nationalities.
+- Explore relationships between selected financial variables.
+- Present important banking metrics through a Power BI dashboard.
 
-This project explores those patterns through data profiling, statistical
-summaries, visual analysis, and dashboard reporting.
+## Dataset Overview
 
-## Project Objectives
+The main dataset contains 3,000 records and 25 columns.
 
--   Understand the composition of the banking customer portfolio.
--   Examine customer income and create income-based groups.
--   Explore deposits, loans, credit card balances, and account balances.
--   Review customer attributes such as nationality, occupation, loyalty
-    classification, fee structure, and risk weighting.
--   Explore relationships among selected financial variables.
--   Present portfolio metrics and findings in a BI report.
+| Dataset Attribute | Details |
+|---|---|
+| Total Records | 3,000 |
+| Total Columns | 25 |
+| Numerical Columns | 17 |
+| Categorical Columns | 8 |
+| Missing Values | None reported during initial inspection |
+| Domain | Retail Banking |
 
-## Dataset
+### Data Categories
 
-The project folder contains the following data files:
+The dataset contains information related to:
 
--   `Banking.csv`
--   `Banking/clients.csv`
--   `Banking/datasets/banking-clients.csv`
--   `Banking/datasets/banking-realtionships.csv`
--   `Banking/datasets/gender.csv`
--   `Banking/datasets/investment-advisiors.csv`
+- Customer demographics
+- Age and gender
+- Nationality and occupation
+- Estimated income
+- Bank deposits
+- Savings accounts
+- Checking accounts
+- Foreign currency accounts
+- Bank loans
+- Business lending
+- Credit cards and credit card balances
+- Properties owned
+- Loyalty classification
+- Fee structure
+- Risk weighting
 
-The available Python EDA documentation identifies a customer dataset
-with 3,000 records and 25 attributes. Initial notebook output reported
-zero missing values. The notebook also created an `Income Band` feature
-using `Estimated Income`:
+Additional supporting datasets are included in the repository.
 
--   Low: below 100,000
--   Medium: 100,000 to below 300,000
--   High: 300,000 and above
+## Tools and Technologies
 
-Confirm the exact role and relationship of each CSV before publishing.
-In particular, preserve the original filenames until any spelling
-corrections have been verified against the files and notebook.
+| Technology | Usage |
+|---|---|
+| Python | Data analysis and EDA |
+| Pandas | Data loading, inspection, and manipulation |
+| NumPy | Numerical operations |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualization |
+| Power BI | Interactive dashboard development |
+| Jupyter Notebook | Analysis environment |
 
-**Data privacy:** Before making this repository public, check whether
-the datasets are permitted to be redistributed and whether they contain
-personal or confidential information. Do not publish
-customer-identifiable or restricted data. If public redistribution is
-not permitted, exclude the raw files and provide instructions for
-obtaining an authorized sample or use a clearly labelled synthetic
-dataset.
+## Python – Exploratory Data Analysis
 
-## Tools & Technologies
+The exploratory data analysis was performed using Python in Jupyter Notebook.
 
--   Python
--   Pandas
--   NumPy
--   Matplotlib
--   Seaborn
--   Jupyter Notebook
--   Power BI
--   Microsoft Excel
+### 1. Data Inspection
 
-These tools correspond to the files and analysis materials present in
-the project folder. Do not interpret the presence of a file alone as
-proof of every possible feature or technique.
+- Loaded the banking dataset using Pandas.
+- Reviewed the first few records.
+- Checked dataset dimensions.
+- Examined column names and data types.
+- Generated descriptive statistics.
+- Checked missing values.
 
-## Analysis & Reporting Workflow
+### 2. Feature Engineering
 
-1.  **Data loading and inspection:** Load the banking CSV data and
-    inspect records, dimensions, data types, and missing values.
-2.  **Descriptive analysis:** Review summary statistics for demographic
-    and financial variables.
-3.  **Feature engineering:** Create income bands from estimated income.
-4.  **Exploratory analysis:** Examine categorical distributions and
-    selected relationships among customer and financial attributes.
-5.  **Visualization:** Use Python charts to explore distributions and
-    relationships.
-6.  **BI reporting:** Use the Power BI dashboard and supporting
-    Excel/report/presentation materials to communicate banking portfolio
-    metrics and observations.
+Created an `Income Band` column to categorize customers based on estimated income.
 
-## Available Project Files
+| Income Band | Income Range |
+|---|---|
+| Low | Below 100,000 |
+| Medium | 100,000 to below 300,000 |
+| High | 300,000 and above |
 
-The current local project structure is:
+This grouping was used to explore customer distribution across different income categories.
 
-``` text
-D:/
+### 3. Univariate Analysis
+
+Individual variables were explored to understand their distributions and frequency patterns.
+
+The analysis included:
+
+- Customer age distribution.
+- Estimated income distribution.
+- Number of credit cards.
+- Nationality distribution.
+- Occupation distribution.
+- Fee structure.
+- Loyalty classification.
+- Properties owned.
+- Risk weighting.
+- Income band distribution.
+
+Visualizations included histograms and count plots.
+
+### 4. Bivariate Analysis
+
+Selected pairs of variables were examined to explore possible relationships between customer characteristics and financial metrics.
+
+The combinations included:
+
+- Bank Deposits vs Saving Accounts
+- Checking Accounts vs Saving Accounts
+- Checking Accounts vs Foreign Currency
+- Age vs Superannuation Savings
+- Estimated Income vs Checking Accounts
+- Bank Loans vs Credit Card Balance
+- Business Lending vs Bank Loans
+
+Pair plots and regression plots were used for selected comparisons.
+
+### 5. Correlation Analysis
+
+A correlation heatmap was created to examine relationships between numerical variables.
+
+This helped explore how selected financial attributes move in relation to one another.
+
+Correlation indicates association and does not establish causation.
+
+## Power BI – Dashboard Development
+
+An interactive Power BI dashboard was developed alongside the Python analysis to present important banking metrics and financial information.
+
+### Dashboard Coverage
+
+- Banking overview and key metrics.
+- Deposit analysis.
+- Checking and savings account analysis.
+- Loan distribution.
+- Loan analysis across income bands.
+- Nationality-based loan comparisons.
+- Financial account comparisons.
+
+The dashboard provides a visual way to explore banking information and compare metrics across different categories.
+
+**Dashboard File:** `Banking/Banking Dashboard.pbix`
+
+## Key Findings
+
+The initial exploratory analysis highlighted the following observations:
+
+- The main dataset contains 3,000 customer records and 25 attributes.
+- No missing values were reported during initial data inspection.
+- Average customer age is approximately 51 years.
+- Average estimated income is approximately 171,305.
+- Median estimated income is approximately 142,313.
+- Occupation contains 195 distinct categories.
+- Several financial variables show right-skewed distributions.
+- Income grouping provides another way to compare customers across financial categories.
+
+These are descriptive observations from the available dataset.
+
+## Project Workflow
+
+1. Dataset loading and inspection.
+2. Data structure and data type examination.
+3. Initial data quality checks.
+4. Descriptive statistical analysis.
+5. Income band creation.
+6. Univariate analysis.
+7. Bivariate analysis.
+8. Correlation analysis.
+9. Visualization using Matplotlib and Seaborn.
+10. Power BI dashboard development.
+11. Documentation and organization of project files.
+
+## Repository Structure
+
+```text
+Banking-Data-Analysis-Insights/
+│
 ├── Banking.csv
+├── README.md
+│
 ├── Banking/
 │   ├── Banking Dashboard.pbix
 │   ├── Banking Report.docx
 │   ├── Banking.xlsx
 │   ├── clients.csv
+│   │
 │   ├── BG/
 │   │   ├── Designs.pptx
 │   │   ├── Demo Design/
 │   │   ├── New Design/
 │   │   └── Old Design/
+│   │
 │   └── datasets/
 │       ├── banking-clients.csv
 │       ├── banking-realtionships.csv
 │       ├── gender.csv
 │       └── investment-advisiors.csv
-└── notebooks/
-|    └── BankEDA (Version 1).ipynb
 │
-└── presentation
+├── notebooks/
+│   └── BankEDA (Version 1).ipynb
+│
+└── presentation/
     └──Banking.pptx
-
 ```
-
-The Version 2 notebook and the updated dashboard design are planned
-additions and are not included in the current structure. Update this
-section when those files are added and reviewed.
-
-The `BG/Demo Design` and `BG/Old Design` folders contain design
-iterations. For a clean public repository, consider publishing only the
-final dashboard screenshots rather than every draft design.
-
-## Key Findings Available from the EDA
-
--   The documented customer dataset contains 3,000 records and 25
-    attributes.
--   Initial notebook inspection reported no missing values.
--   Mean customer age: 51.04 years.
--   Mean estimated income: approximately 171,305; median: approximately
-    142,313.
--   Occupation contains 195 distinct categories.
--   The available analysis noted right-skewed distributions in several
-    financial variables.
-
-The currency/unit for estimated income should be confirmed from the
-source data dictionary. These are descriptive findings and should not be
-interpreted as causal effects.
-
-## Dashboard & Presentation
-
-The project folder includes:
-
--   `Banking Dashboard.pbix` --- Power BI dashboard file.
--   `Banking.pptx` --- presentation.
--   `Banking Report.docx` --- written report.
--   `Banking.xlsx` --- supporting Excel workbook.
-
-
-
-
-
 
 ## How to Run the Python Analysis
 
-1.  Install Python and Jupyter Notebook, or use Google Colab.
-2.  Install the required Python libraries:
+### Prerequisites
 
-``` bash
+- Python 3.x
+- Jupyter Notebook
+- POWER BI
+
+### Install Required Libraries
+
+```bash
 pip install pandas numpy matplotlib seaborn jupyter
 ```
 
-3.  Open the notebook in `notebooks/`.
-4.  Update the CSV path in the notebook to match the location of the
-    dataset.
-5.  Run the notebook cells in order.
+### Run the Notebook
 
-## Limitations & Further Work
+1. Clone or download this repository.
+2. Open the project directory.
+3. Navigate to the `notebooks` folder.
+4. Open `BankEDA (Version 1).ipynb`.
+5. Update the dataset path according to your local directory.
+6. Execute the notebook cells in sequence.
 
--   Verify the data dictionary, currency, units, and meaning of coded
-    fields.
--   Check duplicate rows and customer identifier uniqueness.
--   Convert `Joined Bank` into a datetime field before performing tenure
-    or cohort analysis.
--   Improve readability for high-cardinality fields such as occupation
-    using top-N categories or grouped categories.
--   Validate the interpretation of correlations and other relationships;
-    correlation does not establish causation.
--   Add further customer-segment comparisons and document the business
-    implications.
--   Update this README after the Version 2 notebook and final dashboard
-    are added and reviewed.
+## Limitations and Further Improvements
 
-## Learning Reference & Attribution
+- Validate customer ID uniqueness and duplicate records.
+- Review the definitions and units of financial variables.
+- Investigate outliers in income and account-related metrics.
+- Explore additional customer segments.
+- Extend the analysis using SQL queries.
+- Improve dashboard navigation and add further drill-through analysis.
 
-If this project was developed by following a tutorial or another public
-learning resource, acknowledge the original creator and link the source
-here. Clearly distinguish the original learning material from your own
-analysis, corrections, extensions, and dashboard changes.
+## Project Outcome
+
+This project provided practical experience in analyzing banking data, exploring customer and financial patterns, creating data visualizations, and presenting findings through a Power BI dashboard.
+
+It combines Python-based exploratory analysis with business-focused dashboard reporting in a single banking analytics project.
 
 ## Author
 
 **Harsh Dubey**
 
--   GitHub: [Harsh-Dubey0](https://github.com/Harsh-Dubey0)
--   LinkedIn: [harshdubey01](https://linkedin.com/in/harshdubey01/)
-
-------------------------------------------------------------------------
-
-*This README reflects the files and project details currently
-identified. Review the final notebook, Power BI dashboard, and data
-permissions before publishing the repository publicly.*
+- GitHub: [Harsh-Dubey0](https://github.com/Harsh-Dubey0)
+- LinkedIn: [harshdubey01](https://linkedin.com/in/harshdubey01/)
